@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Cutter</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="2.6" />
+            <circle cx="6" cy="18" r="2.6" />
+            <path d="M8.2 7.8 20 18M8.2 16.2 20 6" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>Video Cutter</h1>
+          <p>Corte vídeos com precisão usando ffmpeg</p>
+        </div>
+      </div>
+      <div class="actions">
+        <label class="toggle" title="Copiar sem re-encodar: muito mais rápido, mas os cortes ficam presos aos keyframes">
+          <input type="checkbox" id="fast-copy" />
+          <span>Corte rápido</span>
+        </label>
+        <button id="choose-folder" class="chip" type="button" title="Escolher a pasta de destino">
+          <span class="chip-label">Pasta de destino</span>
+          <span id="folder-name">Escolher pasta</span>
+        </button>
+        <button id="add" class="primary" type="button">Adicionar vídeos</button>
+        <button id="export" class="accent" type="button" disabled>Exportar cortes</button>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <main>
+      <section id="empty" class="empty">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2.5" />
+            <path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4" />
+          </svg>
+        </div>
+        <h2>Arraste vídeos para cá</h2>
+        <p>
+          Solte um ou vários arquivos, marque o início e o fim de cada corte,
+          dê um nome e exporte tudo para uma pasta.
+        </p>
+        <button id="add-empty" class="primary" type="button">Escolher arquivos</button>
+        <p class="empty-hint">ou pressione <kbd>⌘</kbd> <kbd>O</kbd></p>
+      </section>
+
+      <div id="clips" class="clips" hidden></div>
+    </main>
+
+    <footer>
+      <span id="status">Nenhum vídeo adicionado</span>
+      <div class="footer-right">
+        <div id="overall" class="overall" hidden>
+          <div class="overall-bar"></div>
+        </div>
+        <button id="reveal" class="ghost" type="button" hidden>Revelar pasta</button>
+        <button id="cancel" class="ghost danger" type="button" hidden>Cancelar</button>
+      </div>
+    </footer>
+
+    <div id="drop-overlay" class="drop-overlay" hidden>
+      <div>Solte para adicionar os vídeos</div>
+    </div>
+
+    <div id="toasts" class="toasts"></div>
+
+    <script src="lib/cut.js"></script>
+    <script src="renderer.js"></script>
+  </body>
+</html>
